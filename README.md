@@ -2,9 +2,7 @@
 cooking commentry to precise recipe converter and cookbook
 
 
-
 link: https://andaazse.lovable.app
-
 
 description: 
 Good morning, everyone!
