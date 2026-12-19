@@ -1,0 +1,157 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  Upload,
+  Play,
+  ShieldCheck,
+  AudioLines,
+  Sparkles,
+  BookOpen,
+  Leaf,
+  Quote,
+  Heart,
+} from "lucide-react";
+import { pageHead } from "@/lib/recipe";
+import { samples } from "@/lib/samples";
+import { RecipeCard } from "@/components/recipe-card";
+export const Route = createFileRoute("/")({
+  head: () =>
+    pageHead(
+      "Every recipe has a story",
+      "Preserve traditional family recipes and original voices from your cooking videos and audio recordings.",
+    ),
+  component: Home,
+});
+function Home() {
+  return (
+    <main className="home-content">
+      <header className="page-top">
+        <span>YOUR TRADITIONS, BEAUTIFULLY PRESERVED</span>
+        <div>
+          <span className="status-dot" /> A little love in every recipe
+        </div>
+      </header>
+      <section className="hero">
+        <div className="hero-copy">
+          <span className="eyebrow">
+            <Leaf size={14} /> FROM THEIR KITCHEN TO YOURS
+          </span>
+          <h1>
+            Every recipe
+            <br />
+            has a <em>story.</em>
+            <br />
+            Preserve yours.
+          </h1>
+          <p>
+            The pinch of this. The handful of that.
+            <br />
+            Turn your family’s cooking videos and voices into
+            <br className="desktop-break" /> treasured recipes, without losing their magic.
+          </p>
+          <div className="hero-actions">
+            <Link to="/upload" className="primary-button">
+              <Upload size={17} /> Upload Your Recipe <ArrowRight size={17} />
+            </Link>
+            <Link to="/how-it-works" className="text-button">
+              <span className="play-circle">
+                <Play size={12} fill="currentColor" />
+              </span>{" "}
+              See how it works
+            </Link>
+          </div>
+          <div className="hero-trust">
+            <ShieldCheck size={15} /> Your family’s recipes. Your family’s stories.
+          </div>
+        </div>
+        <div className="hero-visual">
+          <img
+            className="hero-food"
+            src="/images/dal.jpg"
+            alt="Golden dal tadka in a brass bowl with traditional spices"
+            fetchPriority="high"
+          />
+          <div className="photo-label">A TASTE THAT TAKES YOU HOME</div>
+          <div className="voice-note">
+            <span className="voice-icon">
+              <AudioLines size={22} />
+            </span>
+            <div>
+              <span>NOT JUST INGREDIENTS. MEMORIES.</span>
+              <p>“Bas, thoda sa aur pyaar.”</p>
+              <small>Just a little more love.</small>
+            </div>
+            <Heart size={17} />
+          </div>
+          <div className="handwritten">
+            Made by hand.
+            <br />
+            Remembered by heart.
+          </div>
+        </div>
+      </section>
+      <section className="promise-strip">
+        <div>
+          <AudioLines />
+          <span>
+            <strong>Keep their voice alive</strong>
+            <small>Original recordings, always with you</small>
+          </span>
+        </div>
+        <div>
+          <Sparkles />
+          <span>
+            <strong>A little AI. A lot of andaaz.</strong>
+            <small>Traditional wisdom, thoughtfully structured</small>
+          </span>
+        </div>
+        <div>
+          <BookOpen />
+          <span>
+            <strong>For generations to come</strong>
+            <small>A family recipe book that lives on</small>
+          </span>
+        </div>
+      </section>
+      <section className="home-recipes">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">THE RECIPES WE COME HOME TO</span>
+            <h2>A little taste of tradition</h2>
+            <p>Every dish carries a memory. Here are a few to inspire yours.</p>
+          </div>
+          <Link to="/library" search={{}} className="text-button">
+            Explore Family Recipes <ArrowRight size={16} />
+          </Link>
+        </div>
+        <div className="recipe-grid">
+          {samples.map((s) => (
+            <RecipeCard key={s.id} {...s} sample />
+          ))}
+        </div>
+      </section>
+      <section className="home-bottom">
+        <div className="quote-panel">
+          <Quote size={26} />
+          <blockquote>
+            “Recipes aren’t just written in books.
+            <br />
+            They’re remembered in hearts.”
+          </blockquote>
+          <span>LET’S KEEP THOSE MEMORIES ALIVE.</span>
+        </div>
+        <div className="start-panel">
+          <span className="eyebrow">YOUR FAMILY’S NEXT CHAPTER</span>
+          <h2>
+            Some things deserve
+            <br />
+            to be passed on.
+          </h2>
+          <Link to="/upload" className="text-button">
+            Preserve your first recipe <ArrowRight size={17} />
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
