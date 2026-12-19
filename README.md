@@ -4,7 +4,7 @@ cooking commentry to precise recipe converter and cookbook
 
 link: https://andaazse.lovable.app
 
-description: 
+description:  
 Good morning, everyone!
 Our project is Andaaz Se – Recipes Beyond Generations.
 Have you ever noticed how our grandparents cook without measuring anything precisely? They use expressions like a pinch of salt, a handful of ingredients or simply cooking something until it feels right.
